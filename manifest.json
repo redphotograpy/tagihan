@@ -1,0 +1,14 @@
+{
+  "name": "Tagihan WiFi",
+  "short_name": "Tagihan WiFi",
+  "description": "Portal penagihan pelanggan",
+  "start_url": "./aplikasi.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b2a4a",
+  "theme_color": "#0b2a4a",
+  "icons": [
+    { "src": "logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

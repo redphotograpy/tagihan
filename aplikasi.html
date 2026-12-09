@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tagihan WiFi</title>
+<meta name="theme-color" content="#0b2a4a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<style>
+  html,body{margin:0;height:100%;background:#0b2a4a;overflow:hidden}
+  #apk{position:fixed;top:0;left:0;width:100%;height:100%;border:0;display:block;visibility:hidden;background:#0b2a4a}
+  #muat{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#cfe0f5;font:600 14px system-ui,sans-serif;text-align:center;padding:20px;box-sizing:border-box}
+  #muat img{width:72px;height:72px;border-radius:16px}
+</style>
+</head>
+<body>
+<div id="muat"><img src="logo.png" alt=""><span id="teks">Membuka aplikasi...</span></div>
+<iframe id="apk" title="Tagihan WiFi" allow="clipboard-write; clipboard-read"></iframe>
+<script>
+  // ====== GANTI TULISAN DI DALAM TANDA PETIK DENGAN LINK APLIKASI ANDA (yang berakhiran /exec) ======
+  var LINK_APLIKASI = 'TEMPEL_LINK_EXEC_DI_SINI';
+  // ==================================================================================================
+
+  var f = document.getElementById('apk');
+  if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(LINK_APLIKASI)) {
+    document.getElementById('teks').textContent = 'Link aplikasi belum diisi di file aplikasi.html.';
+  } else {
+    f.onload = function () { f.style.visibility = 'visible'; document.getElementById('muat').style.display = 'none'; };
+    f.src = LINK_APLIKASI;
+  }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+</script>
+</body>
+</html>
